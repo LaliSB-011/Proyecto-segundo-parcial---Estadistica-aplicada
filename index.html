@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SIMQUEUE</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+
+  <div class="topbar">
+
+    <div class="logo">
+      SIMQUEUE
+    </div>
+
+    <div class="system-status">
+      <span class="status-dot"></span>
+      Sistema Activo
+    </div>
+
+  </div>
+
+  <!-- CONTENEDOR -->
+
+  <div class="container">
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+      <h1>SIMQUEUE</h1>
+
+      <p class="subtitle">
+        Optimización Estadística de Procesos y Cuellos de Botella
+      </p>
+
+    </div>
+
+    <!-- TABS -->
+
+    <div class="tabs">
+
+      <button class="tab-btn active" data-tab="simulationTab">
+        Simulación
+      </button>
+
+      <button class="tab-btn" data-tab="tlcTab">
+        TLC
+      </button>
+
+      <button class="tab-btn" data-tab="anovaTab">
+        ANOVA
+      </button>
+
+      <button class="tab-btn" data-tab="regressionTab">
+        Regresión
+      </button>
+
+      <button class="tab-btn" data-tab="hypothesisTab">
+        Hipótesis
+      </button>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- SIMULACION -->
+    <!-- ========================= -->
+
+    <div class="tab-content active" id="simulationTab">
+
+      <div class="panel">
+
+        <label>
+          λ Tasa de llegada
+
+          <input
+            type="number"
+            id="lambda"
+            value="3"
+            step="0.1"
+          >
+        </label>
+
+        <label>
+          μ Tasa de servicio
+
+          <input
+            type="number"
+            id="mu"
+            value="4"
+            step="0.1"
+          >
+        </label>
+
+        <label>
+          Servidores
+
+          <input
+            type="number"
+            id="servers"
+            value="2"
+          >
+        </label>
+
+        <label>
+          Clientes
+
+          <input
+            type="number"
+            id="clients"
+            value="50"
+          >
+        </label>
+
+        <div class="button-group">
+
+          <button id="runBtn">
+            Ejecutar Simulación
+          </button>
+
+          <button id="exportBtn">
+            Exportar CSV
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- KPIs -->
+
+      <h2 class="section-title">
+        Métricas del Sistema
+      </h2>
+
+      <div class="stats">
+
+        <div class="card">
+
+          <span class="card-label">
+            📈 UTILIZACIÓN (ρ)
+          </span>
+
+          <p id="rho">0</p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="card-label">
+            ⏳ ESPERA PROMEDIO
+          </span>
+
+          <p id="meanWait">0</p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="card-label">
+            👥 COLA MÁXIMA
+          </span>
+
+          <p id="maxQueue">0</p>
+
+        </div>
+
+      </div>
+
+      <div id="warning"></div>
+
+      <!-- TABLA -->
+
+      <h2 class="section-title">
+        Registros de Simulación
+      </h2>
+
+      <div class="table-container">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>Cliente</th>
+              <th>Llegada</th>
+              <th>Inicio</th>
+              <th>Salida</th>
+              <th>Espera</th>
+              <th>Cola</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="tableBody"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- TLC -->
+    <!-- ========================= -->
+
+    <div class="tab-content" id="tlcTab">
+
+      <h2 class="section-title">
+        Teorema del Límite Central
+      </h2>
+
+      <div class="analysis-grid">
+
+        <div class="analysis-card">
+
+          <h3>
+            Distribución de Medias
+          </h3>
+
+          <canvas id="tlcChart"></canvas>
+
+        </div>
+
+        <div class="analysis-card">
+
+          <h3>
+            Interpretación
+          </h3>
+
+          <p id="tlcInterpretation">
+            Aquí aparecerá el análisis del TLC.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- ANOVA -->
+    <!-- ========================= -->
+
+    <div class="tab-content" id="anovaTab">
+
+      <h2 class="section-title">
+        Análisis ANOVA
+      </h2>
+
+      <div class="analysis-grid">
+
+        <div class="analysis-card">
+
+          <canvas id="anovaChart"></canvas>
+
+        </div>
+
+        <div class="analysis-card">
+
+          <div id="anovaResults">
+
+            <p>F-statistic: --</p>
+            <p>p-value: --</p>
+            <p>Conclusión: --</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- REGRESION -->
+    <!-- ========================= -->
+
+    <div class="tab-content" id="regressionTab">
+
+      <h2 class="section-title">
+        Regresión Lineal
+      </h2>
+
+      <div class="analysis-grid">
+
+        <div class="analysis-card">
+
+          <canvas id="regressionChart"></canvas>
+
+        </div>
+
+        <div class="analysis-card">
+
+          <div id="regressionResults">
+
+            <p>R²: --</p>
+            <p>Pendiente: --</p>
+            <p>Interpretación: --</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- HIPOTESIS -->
+    <!-- ========================= -->
+
+    <div class="tab-content" id="hypothesisTab">
+
+      <h2 class="section-title">
+        Prueba de Hipótesis
+      </h2>
+
+      <div class="analysis-grid">
+
+        <div class="analysis-card">
+
+          <canvas id="hypothesisChart"></canvas>
+
+        </div>
+
+        <div class="analysis-card">
+
+          <div id="hypothesisResults">
+
+            <p>H₀: --</p>
+            <p>H₁: --</p>
+            <p>Decisión: --</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="simulation.js"></script>
+
+</body>
+</html>
